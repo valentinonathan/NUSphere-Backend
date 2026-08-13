@@ -40,9 +40,10 @@ export async function postCommentByPostId(postId, userId, comment) {
         throw new Error("Post comment unsuccessful");
     }
 
-    const queryName = await db.query("SELECT first_name, last_name FROM users WHERE id = $1", [userId]);
+    const queryName = await db.query("SELECT first_name, last_name, pfp_url FROM users WHERE id = $1", [userId]);
     query.rows[0].first_name = queryName.rows[0].first_name;
     query.rows[0].last_name = queryName.rows[0].last_name == null ? "" : queryName.rows[0].last_name;
+    query.rows[0].pfp_url = queryName.rows[0].pfp_url;
 
     return query.rows[0];
 }

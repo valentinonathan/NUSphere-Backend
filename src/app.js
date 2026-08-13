@@ -74,6 +74,7 @@ app.get("/", authenticateRequest, async (req, res, next) => {
         } else {
             res.status(500).send(error.message);
         }
+        console.error("mainEndpoint: ", error);
     }
 });
 
