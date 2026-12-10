@@ -66,11 +66,37 @@ export function createAccountInputValidation(req, res, next) {
     }
 }
 
+export async function authenticateRequestRead(req, res, next) {
+    try {
+        const token = req.cookies.token;
+        const GUEST_USER_ID = 95;
+
+        console.log(req.params);
+        if (!token || token == "undefined") {
+            req.userId = GUEST_USER_ID;
+            return next();
+        }
+        
+        let payload = null;
+        try {
+            payload = await jwt.verify(token, process.env.JWT_PASSWORD);
+        } catch (error) {
+            console.error("authenticateRequest: ", error);
+            return res.status(401).json({message: "Not authenticated"});
+        }
+
+        req.userId = payload?.userId;
+        next();
+    } catch (error) {
+        res.status(500).json({message: error.message});
+    }
+}
+
 export async function authenticateRequest(req, res, next) {
     try {
         const token = req.cookies.token;
 
-        if (!token) {
+        if (!token || token == "undefined") {
             return res.status(401).json({message: "Not authenticated (no token)"});
         }
         
