@@ -1,16 +1,16 @@
 import express from "express";
 const postRouter = express();
 
-import { authenticateRequest } from "../middleware/auth.middleware.js";
+import { authenticateRequest, authenticateRequestRead } from "../middleware/auth.middleware.js";
 import { getPostsController, getPostByIdController, likePostByIdController, hasLikedController, createPostController, feedRequestController } from "../controllers/post.controller.js";
 import { likePostValidator, createPostValidator, upload, feedRequestValidator } from "../middleware/post.middleware.js";
 postRouter.post("/", authenticateRequest, upload.single("image"), createPostValidator, createPostController);
-postRouter.get("/feed", authenticateRequest, feedRequestValidator, feedRequestController);
-postRouter.get("/username/:username", authenticateRequest, getPostsController);
-postRouter.get("/id/:userId", authenticateRequest, getPostsController);
-postRouter.get("/:postId", authenticateRequest, getPostByIdController);
+postRouter.get("/feed", authenticateRequestRead, feedRequestValidator, feedRequestController);
+postRouter.get("/username/:username", authenticateRequestRead, getPostsController);
+postRouter.get("/id/:userId", authenticateRequestRead, getPostsController);
+postRouter.get("/:postId", authenticateRequestRead, getPostByIdController);
 postRouter.post("/:postId/likes", authenticateRequest, likePostValidator, likePostByIdController);
-postRouter.get("/:postId/likes", authenticateRequest, hasLikedController);
+postRouter.get("/:postId/likes", authenticateRequestRead, hasLikedController);
 
 export { postRouter }
 // {
